@@ -1,5 +1,7 @@
 # build output
 dist/
+# generated social cards
+public/og/
 # generated types
 .astro/
 

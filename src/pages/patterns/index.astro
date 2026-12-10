@@ -8,7 +8,11 @@ const { published, pending } = await loadPatterns();
 const working = import.meta.env.DEV ? pending : [];
 ---
 
-<Base title="Catalog" description="Every light pattern in the catalog, and the deceptive pattern it answers.">
+<Base
+	title="Catalog"
+	description="Every light pattern in the catalog, and the deceptive pattern it answers."
+	image="/og/catalog.png"
+>
 	<div class="shell page" data-catalog>
 		<header class="intro">
 			<h1>Catalog</h1>

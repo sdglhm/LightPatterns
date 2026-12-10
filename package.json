@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/og.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "check:embeds": "node scripts/check-embeds.mjs",
@@ -23,7 +23,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.12",
+    "geist": "^1.10.0",
     "typescript": "^6.0.3"
   }
 }

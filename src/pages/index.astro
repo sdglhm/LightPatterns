@@ -17,6 +17,7 @@ const working = import.meta.env.DEV ? pending : [];
 		name: site.name,
 		url: site.url,
 		description: site.description,
+		image: `${site.url}/og/site.png`,
 		hasPart: published.map((pattern) => ({
 			'@type': 'Article',
 			name: pattern.data.title,

@@ -42,12 +42,14 @@ const description = entry.data.summary;
 <Base
 	title={entry.data.title}
 	description={description}
+	image={`/og/patterns/${entry.id}.png`}
 	noindex={entry.data.status !== 'published'}
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'Article',
 		headline: entry.data.title,
 		description,
+		image: `https://lightpatterns.dev/og/patterns/${entry.id}.png`,
 		datePublished: entry.data.created,
 		dateModified: entry.data.updated ?? entry.data.created,
 		mainEntityOfPage: `https://lightpatterns.dev/patterns/${entry.id}`,
