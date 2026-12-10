@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { site } from '../config';
+import { builderPrompt } from '../lib/prompt';
 import { pageUrl } from '../lib/seo';
 
 export const prerender = true;
@@ -11,11 +12,21 @@ export const GET: APIRoute = async () => {
 	);
 	const sections = patterns.map((pattern) => {
 		const data = pattern.data;
+		const url = pageUrl(`/patterns/${pattern.id}`);
 		const moves = data.moves.map((move) => `- ${move}`).join('\n');
 		const avoid = data.avoid.map((item) => `- ${item}`).join('\n');
+		const instructions = builderPrompt({
+			title: data.title,
+			summary: data.summary,
+			principle: data.principle,
+			counters: data.counters,
+			moves: data.moves,
+			avoid: data.avoid,
+			url,
+		});
 		return `# ${data.title}
 
-${pageUrl(`/patterns/${pattern.id}`)}
+${url}
 
 > ${data.summary}
 
@@ -29,6 +40,10 @@ ${moves}
 ## Keep out
 
 ${avoid}
+
+## For builders
+
+${instructions}
 
 ${pattern.body?.trim() ?? ''}
 `;

@@ -343,6 +343,44 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); }
 
 .spec li + li { margin-top: 0.4rem; }
 
+.builder { margin-top: 1.85rem; }
+
+.builder-bar {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.builder h2 {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 540;
+	letter-spacing: -0.03em;
+}
+
+.builder p {
+	margin: 0.4rem 0 0.75rem;
+	color: var(--muted);
+}
+
+.builder pre {
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+.builder button {
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.875rem;
+	text-decoration: underline;
+	text-underline-offset: 0.16em;
+	cursor: pointer;
+}
+
 .entry { margin-top: 1.85rem; }
 
 .prose h2,

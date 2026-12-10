@@ -1,0 +1,50 @@
+---
+import { builderPrompt } from '../lib/prompt';
+
+interface Props {
+	title: string;
+	summary: string;
+	principle: string;
+	counters: string;
+	moves: string[];
+	avoid: string[];
+	url: string;
+}
+
+const text = builderPrompt(Astro.props);
+---
+
+<section class="builder" data-builder>
+	<div class="builder-bar">
+		<h2>For builders</h2>
+		<button type="button" data-copy>Copy</button>
+	</div>
+	<p>Paste this into Claude, Codex, Grok, or another coding agent.</p>
+	<pre data-prompt><code>{text}</code></pre>
+</section>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-builder]').forEach((root) => {
+		const button = root.querySelector<HTMLButtonElement>('[data-copy]');
+		const prompt = root.querySelector<HTMLElement>('[data-prompt]');
+		if (!button || !prompt) return;
+		const label = button.textContent ?? 'Copy';
+		button.addEventListener('click', async () => {
+			const text = prompt.innerText;
+			try {
+				await navigator.clipboard.writeText(text);
+				button.textContent = 'Copied';
+			} catch {
+				const range = document.createRange();
+				range.selectNodeContents(prompt);
+				const selection = window.getSelection();
+				selection?.removeAllRanges();
+				selection?.addRange(range);
+				button.textContent = 'Selected';
+			}
+			window.setTimeout(() => {
+				button.textContent = label;
+			}, 2000);
+		});
+	});
+</script>

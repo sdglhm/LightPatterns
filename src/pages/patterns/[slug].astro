@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntries, render } from 'astro:content';
 import Base from '../../components/Base.astro';
+import BuilderPrompt from '../../components/BuilderPrompt.astro';
 import PatternIndex from '../../components/PatternIndex.astro';
 import PatternPreview from '../../components/PatternPreview.astro';
 import { site, editUrl, treeUrl } from '../../config';
@@ -134,6 +135,16 @@ const authors = entry.data.authors?.length
 				</ul>
 			</section>
 		</div>
+
+		<BuilderPrompt
+			title={entry.data.title}
+			summary={entry.data.summary}
+			principle={entry.data.principle}
+			counters={entry.data.counters}
+			moves={entry.data.moves}
+			avoid={entry.data.avoid}
+			url={page}
+		/>
 
 		<div class="entry prose">
 			<Content />
