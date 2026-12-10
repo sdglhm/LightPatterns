@@ -37,7 +37,7 @@ The first moment is the start. “Free until 10 January. Then $9 a month, only i
 The second moment is the end. Continue and end are both available before the date, in the product. Silence keeps the account free of that charge. A receipt is not the first time the price appears.
 
 :::watch
-Naming a subscription the person is buying now is [explicit renewal](/patterns/explicit-renewal). Open trial is the free period that must not turn into that subscription by default.
+Naming a subscription the person is buying now is [explicit renewal](/patterns/explicit-renewal/). Open trial is the free period that must not turn into that subscription by default.
 :::
 
 ![A trial that names its end date and waits for a choice to continue](./figure.svg "The trial stays free after 10 January unless the person continues.")

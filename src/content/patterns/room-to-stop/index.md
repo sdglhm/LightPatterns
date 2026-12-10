@@ -36,7 +36,7 @@ A reading set can say how many pieces are in it, then offer a real stop. A match
 Say the boundary in the interface at the moment it matters. “You are at the end of the 12 stories in this set.” If the product keeps a streak, the streak can record what they did. It should not hide their work or warn them that a number will die tonight.
 
 :::watch
-A pause that asks whether they are willing to abandon their friends is not room to stop. The way out has to stay plain. See [plain decline](/patterns/plain-decline).
+A pause that asks whether they are willing to abandon their friends is not room to stop. The way out has to stay plain. See [plain decline](/patterns/plain-decline/).
 :::
 
 ![Three stories in a set, then a button that says That's enough](./figure.svg "The next item waits for an explicit request. Stopping is on the same screen.")

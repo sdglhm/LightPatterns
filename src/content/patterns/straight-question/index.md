@@ -32,6 +32,6 @@ A straight question asks one thing, in the positive. “Send me the weekly lette
 
 ## Buttons too
 
-The button says what will happen next. “Pay $100” is straighter than “Continue” on the step that charges them. If two actions are the accept and the decline, their sentences should be the pair described in [plain decline](/patterns/plain-decline), and they should be readable at the same size, which is [equal weight](/patterns/equal-weight).
+The button says what will happen next. “Pay $100” is straighter than “Continue” on the step that charges them. If two actions are the accept and the decline, their sentences should be the pair described in [plain decline](/patterns/plain-decline/), and they should be readable at the same size, which is [equal weight](/patterns/equal-weight/).
 
 ![An unchecked box labeled Send me the weekly letter](./figure.svg "One question, in the positive. Checked means that named thing happens.")

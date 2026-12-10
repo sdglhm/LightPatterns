@@ -1,12 +1,29 @@
 ---
 import Base from '../components/Base.astro';
 import { site } from '../config';
+import { breadcrumbs, pageUrl, siteGraph } from '../lib/seo';
 ---
 
 <Base
 	title="About"
 	description="What a light pattern is, which deceptive patterns it answers, and how this catalog stays open."
 	image="/og/about.png"
+	jsonLd={siteGraph(
+		{
+			'@type': 'AboutPage',
+			'@id': pageUrl('/about'),
+			url: pageUrl('/about'),
+			name: 'About',
+			description: 'What a light pattern is, which deceptive patterns it answers, and how this catalog stays open.',
+			inLanguage: 'en',
+			isPartOf: { '@id': `${site.url}/#website` },
+			publisher: { '@id': `${site.url}/#organization` },
+		},
+		breadcrumbs([
+			{ name: site.name, path: '/' },
+			{ name: 'About', path: '/about' },
+		]),
+	)}
 >
 	<article class="shell page">
 		<header class="intro">

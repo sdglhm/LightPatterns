@@ -37,7 +37,7 @@ The list of possible people is a list, not a blast. Selected and not selected ar
 If the product cannot show the message, it does not send the message.
 
 :::watch
-Holding the task hostage until a contact list is uploaded is [voluntary step](/patterns/voluntary-step). Picked contacts is what happens to those contacts after access is granted.
+Holding the task hostage until a contact list is uploaded is [voluntary step](/patterns/voluntary-step/). Picked contacts is what happens to those contacts after access is granted.
 :::
 
 ![An invite that sends only to the person who was selected, after the note is shown](./figure.svg "Sam is selected. Ada is not. The note is visible before send.")

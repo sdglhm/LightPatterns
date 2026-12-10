@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lightpatterns.dev/sitemap.xml
+
+# Machine-readable catalog: https://lightpatterns.dev/llms.txt

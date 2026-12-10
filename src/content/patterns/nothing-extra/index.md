@@ -30,6 +30,6 @@ Sneaking adds something the person did not choose, or delays a material fact unt
 
 Nothing extra means the basket matches the choices. Add-ons stay outside the order until there is a yes for that add-on. The review before payment lists every line and every repeating charge, and each line can be removed there.
 
-An offer can sit nearby. “Add a bulb” is a question. It is not a line item. Pair this with [neutral default](/patterns/neutral-default) so the question also starts unanswered, and with [price up front](/patterns/price-up-front) so the lines show their cost.
+An offer can sit nearby. “Add a bulb” is a question. It is not a line item. Pair this with [neutral default](/patterns/neutral-default/) so the question also starts unanswered, and with [price up front](/patterns/price-up-front/) so the lines show their cost.
 
 ![A cart that contains only the lamp, with a bulb offered and unselected underneath](./figure.svg "The order contains the chosen item. The suggestion is still a question.")

@@ -37,7 +37,7 @@ Leaving is not a request. When they confirm, the state ends, or the screen names
 The confirm step, if there is one, asks once, in ordinary words, and does not add a new obligation on the way out.
 
 :::watch
-Canceling a paid plan is [easy exit](/patterns/easy-exit). Same door is the account, the connected app, and the list: the states that are not a subscription but are just as sticky.
+Canceling a paid plan is [easy exit](/patterns/easy-exit/). Same door is the account, the connected app, and the list: the states that are not a subscription but are just as sticky.
 :::
 
 ![A connected app with disconnect on the same row](./figure.svg "Disconnect sits next to the connection it ends.")

@@ -14,7 +14,7 @@ const { patterns, compact = false } = Astro.props;
 	{
 		patterns.map((pattern) => (
 			<li>
-				<a href={`/patterns/${pattern.id}`} data-tags={pattern.data.tags.join(' ')}>
+				<a href={`/patterns/${pattern.id}/`} data-tags={pattern.data.tags.join(' ')}>
 					<PatternPreview slug={pattern.id} title={pattern.data.title} />
 					<div class="card-copy">
 						<p class="counters">{pattern.data.counters}</p>

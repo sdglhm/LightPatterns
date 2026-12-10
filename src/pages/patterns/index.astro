@@ -1,8 +1,10 @@
 ---
+import { site } from '../../config';
 import Base from '../../components/Base.astro';
 import PatternBrowser from '../../components/PatternBrowser.astro';
 import PatternIndex from '../../components/PatternIndex.astro';
 import { loadPatterns } from '../../lib/patterns';
+import { breadcrumbs, pageUrl, siteGraph } from '../../lib/seo';
 
 const { published, pending } = await loadPatterns();
 const working = import.meta.env.DEV ? pending : [];
@@ -10,8 +12,31 @@ const working = import.meta.env.DEV ? pending : [];
 
 <Base
 	title="Catalog"
+	documentTitle="Pattern catalog · Light Patterns"
 	description="Every light pattern in the catalog, and the deceptive pattern it answers."
 	image="/og/catalog.png"
+	jsonLd={siteGraph(
+		{
+			'@type': 'CollectionPage',
+			'@id': pageUrl('/patterns'),
+			url: pageUrl('/patterns'),
+			name: 'Pattern catalog',
+			description: 'Every light pattern in the catalog, and the deceptive pattern it answers.',
+			inLanguage: 'en',
+			isPartOf: { '@id': `${site.url}/#website` },
+			publisher: { '@id': `${site.url}/#organization` },
+			hasPart: published.map((pattern) => ({
+				'@type': 'Article',
+				name: pattern.data.title,
+				url: pageUrl(`/patterns/${pattern.id}`),
+				description: pattern.data.summary,
+			})),
+		},
+		breadcrumbs([
+			{ name: site.name, path: '/' },
+			{ name: 'Catalog', path: '/patterns' },
+		]),
+	)}
 >
 	<div class="shell page" data-catalog>
 		<header class="intro">

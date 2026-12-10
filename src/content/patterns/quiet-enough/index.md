@@ -30,7 +30,7 @@ Nagging repeats an ask until refusal wears out. The dialog is back on the next p
 Quiet enough gives the ask a dismiss that means dismiss. Not now can last the session, the week, or until the offer itself changes. Say which, if the timing would surprise someone. The document, the booking, or the message remains the largest thing on the screen.
 
 :::watch
-A safety or legal notice can still interrupt, and it should say why it cannot wait. A feature announcement rarely has that standing. Repeating a real deadline is [honest timing](/patterns/honest-timing), not a license to ask every ten minutes.
+A safety or legal notice can still interrupt, and it should say why it cannot wait. A feature announcement rarely has that standing. Repeating a real deadline is [honest timing](/patterns/honest-timing/), not a license to ask every ten minutes.
 :::
 
 ![A thin announcement with Not now, above the document the person opened](./figure.svg "The ask is a strip. The work they came to do still owns the screen.")

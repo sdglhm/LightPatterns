@@ -37,7 +37,7 @@ Chosen share starts from the task. The fields and the audience that the task nee
 The shortest path through account setup leaves those controls off. Turning one on does not turn the others on.
 
 :::watch
-A box that arrives already ticked is [neutral default](/patterns/neutral-default). Chosen share is the audience and the extra use, including when the control starts off but the path to it is buried.
+A box that arrives already ticked is [neutral default](/patterns/neutral-default/). Chosen share is the audience and the extra use, including when the control starts off but the path to it is buried.
 :::
 
 ![Extra sharing controls that start off and name the audience](./figure.svg "Public profile and ad use are separate, and both start off.")

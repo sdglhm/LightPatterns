@@ -37,7 +37,7 @@ Write the label from the next state, not from the gesture you hope they reuse. �
 A second effect does not ride along. If closing should also decline an offer, the decline is either what “close” has always meant on that surface, or it is a separate labeled action. Habit is not consent for a new meaning.
 
 :::watch
-A sentence that is hard to parse is [straight question](/patterns/straight-question). Same result is the case where the words are plain and the outcome is still something else.
+A sentence that is hard to parse is [straight question](/patterns/straight-question/). Same result is the case where the words are plain and the outcome is still something else.
 :::
 
 ![A close control that only dismisses the update notice](./figure.svg "Close dismisses the notice. Installing is not what that control does.")

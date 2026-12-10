@@ -32,6 +32,6 @@ Earned proof is evidence a person could, in principle, trace. A review is tied t
 
 ## Say what kind of voice it is
 
-If a line was paid for, or written by the seller, that is a label, the same job as [labeled promotion](/patterns/labeled-promotion). Unpaid reviews and paid mentions do not share one undifferentiated pile. If you cannot show a reviewer’s name for a good reason, say “verified purchase” only when the purchase is real, and keep the date.
+If a line was paid for, or written by the seller, that is a label, the same job as [labeled promotion](/patterns/labeled-promotion/). Unpaid reviews and paid mentions do not share one undifferentiated pile. If you cannot show a reviewer’s name for a good reason, say “verified purchase” only when the purchase is real, and keep the date.
 
 ![A review with a name, a date, and the words verified purchase](./figure.svg "The quote has a source and a date, and it says the review was unpaid.")

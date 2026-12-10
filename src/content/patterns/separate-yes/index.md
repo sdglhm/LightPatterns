@@ -36,7 +36,7 @@ Read the label as the whole of what that control grants. If the honest label nee
 Refusing an optional use does not bounce the person out of the task, and it does not re-ask the same bundle under a new heading on the next screen.
 
 :::watch
-An optional box that arrives ticked is [neutral default](/patterns/neutral-default). Separate yes is the case where several uses were never given boxes of their own.
+An optional box that arrives ticked is [neutral default](/patterns/neutral-default/). Separate yes is the case where several uses were never given boxes of their own.
 :::
 
 ![Two email uses with separate off switches](./figure.svg "Mail from us and mail from partners are different controls, and both can be refused.")

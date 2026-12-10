@@ -32,6 +32,6 @@ True stock reports a number the business can fill. If the figure is a warehouse 
 
 ## When there is no number
 
-Leave it out. “In stock” is enough when you know you can ship and you do not want to publish a count. A blank is more honest than a costume of urgency. Popularity belongs to [earned proof](/patterns/earned-proof), and a real deadline belongs to [honest timing](/patterns/honest-timing).
+Leave it out. “In stock” is enough when you know you can ship and you do not want to publish a count. A blank is more honest than a costume of urgency. Popularity belongs to [earned proof](/patterns/earned-proof/), and a real deadline belongs to [honest timing](/patterns/honest-timing/).
 
 ![A stock line that says four are left in the warehouse](./figure.svg "The number is a count, and the sentence says what it is counting.")

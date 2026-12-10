@@ -2,6 +2,7 @@
 dist/
 # generated social cards
 public/og/
+public/apple-touch-icon.png
 # generated types
 .astro/
 

@@ -177,4 +177,16 @@ for (const pattern of patterns) {
 	);
 }
 
+const icon = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#1a1a1a"/>
+  <g transform="translate(4.6 4.6) scale(0.71)" fill="#fff" stroke="none">
+    <rect x="3" y="3" width="12" height="12" rx="3.25"/>
+    <rect x="3" y="17" width="12" height="12" rx="3.25"/>
+    <rect x="17" y="17" width="12" height="12" rx="3.25"/>
+    <rect x="18.15" y="4.15" width="9.7" height="9.7" rx="2.4" fill="none" stroke="#fff" stroke-width="1.85"/>
+  </g>
+</svg>`;
+write(join(root, 'public/apple-touch-icon.png'), icon);
+
 console.log(`Wrote ${pages.length + patterns.length} Open Graph images to public/og`);

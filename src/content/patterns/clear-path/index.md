@@ -32,6 +32,6 @@ A clear path uses the person’s words and then arrives. Cancel plan, download m
 
 ## Keep the names still
 
-The email, the help page, and the menu should share a name for the action. A redesign can move the row. It should not make last month’s instructions a lie. Leaving a paid plan is the specific case in [easy exit](/patterns/easy-exit).
+The email, the help page, and the menu should share a name for the action. A redesign can move the row. It should not make last month’s instructions a lie. Leaving a paid plan is the specific case in [easy exit](/patterns/easy-exit/).
 
 ![A settings list with Cancel plan, Download my data, and Delete account](./figure.svg "The actions use ordinary names and look like they lead somewhere.")

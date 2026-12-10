@@ -3,9 +3,10 @@ import { getCollection, getEntries, render } from 'astro:content';
 import Base from '../../components/Base.astro';
 import PatternIndex from '../../components/PatternIndex.astro';
 import PatternPreview from '../../components/PatternPreview.astro';
-import { editUrl, treeUrl } from '../../config';
+import { site, editUrl, treeUrl } from '../../config';
 import { formatDay } from '../../lib/format';
 import { loadPatterns, routedStatus, type Pattern } from '../../lib/patterns';
+import { breadcrumbs, organization, pageUrl, person, siteGraph } from '../../lib/seo';
 import { tagLabels } from '../../lib/tags';
 
 export async function getStaticPaths() {
@@ -37,23 +38,49 @@ const related = entry.data.related?.length
 	: [];
 const folder = `src/content/patterns/${entry.id}`;
 const description = entry.data.summary;
+const page = pageUrl(`/patterns/${entry.id}`);
+const authors = entry.data.authors?.length
+	? entry.data.authors.map((author) => ({
+			'@type': 'Person',
+			name: author.name,
+			...(author.url ? { url: author.url } : {}),
+		}))
+	: person;
 ---
 
 <Base
 	title={entry.data.title}
 	description={description}
 	image={`/og/patterns/${entry.id}.png`}
+	ogType="article"
+	published={entry.data.created}
+	modified={entry.data.updated ?? entry.data.created}
 	noindex={entry.data.status !== 'published'}
-	jsonLd={{
-		'@context': 'https://schema.org',
-		'@type': 'Article',
-		headline: entry.data.title,
-		description,
-		image: `https://lightpatterns.dev/og/patterns/${entry.id}.png`,
-		datePublished: entry.data.created,
-		dateModified: entry.data.updated ?? entry.data.created,
-		mainEntityOfPage: `https://lightpatterns.dev/patterns/${entry.id}`,
-	}}
+	jsonLd={siteGraph(
+		{
+			'@type': 'Article',
+			'@id': page,
+			url: page,
+			headline: entry.data.title,
+			description,
+			image: `${site.url}/og/patterns/${entry.id}.png`,
+			datePublished: entry.data.created,
+			dateModified: entry.data.updated ?? entry.data.created,
+			inLanguage: 'en',
+			license: 'https://creativecommons.org/licenses/by/4.0/',
+			author: authors,
+			publisher: { '@id': organization['@id'] },
+			isPartOf: { '@id': pageUrl('/patterns') },
+			mainEntityOfPage: page,
+			keywords: entry.data.tags.join(', '),
+			about: { '@type': 'Thing', name: entry.data.counters },
+		},
+		breadcrumbs([
+			{ name: site.name, path: '/' },
+			{ name: 'Catalog', path: '/patterns' },
+			{ name: entry.data.title, path: `/patterns/${entry.id}` },
+		]),
+	)}
 >
 	<article class="shell page">
 		<div class="study">
@@ -64,7 +91,7 @@ const description = entry.data.summary;
 				</p>
 			)
 		}
-		<p class="kicker"><a href="/patterns">Catalog</a></p>
+		<p class="kicker"><a href="/patterns/">Catalog</a></p>
 		<h1>{entry.data.title}</h1>
 		<p class="lede">{entry.data.summary}</p>
 		<ul class="facts">
@@ -74,7 +101,7 @@ const description = entry.data.summary;
 			{
 				entry.data.tags.map((tag) => (
 					<li>
-						<a href={`/patterns?tag=${tag}`}>{tagLabels[tag]}</a>
+						<a href={`/patterns/?tag=${tag}`}>{tagLabels[tag]}</a>
 					</li>
 				))
 			}
@@ -153,7 +180,7 @@ const description = entry.data.summary;
 				entry.data.status === 'published' && (previous || next) && (
 					<nav class="pager" aria-label="Adjacent patterns">
 						{previous ? (
-							<a href={`/patterns/${previous.id}`}>
+							<a href={`/patterns/${previous.id}/`}>
 								<span>Previous</span>
 								<strong>{previous.data.title}</strong>
 							</a>
@@ -161,7 +188,7 @@ const description = entry.data.summary;
 							<span />
 						)}
 						{next && (
-							<a href={`/patterns/${next.id}`}>
+							<a href={`/patterns/${next.id}/`}>
 								<span>Next</span>
 								<strong>{next.data.title}</strong>
 							</a>

@@ -31,6 +31,6 @@ Price up front treats the prominent figure as the figure a careful person would 
 
 ## When the number depends on a choice
 
-Say so. “Delivery is $12 in the city and calculated after the address elsewhere” is a true sentence. A blank that becomes a surprise fee is not. Recurring amounts are the job of [explicit renewal](/patterns/explicit-renewal), in the same moment as this total.
+Say so. “Delivery is $12 in the city and calculated after the address elsewhere” is a true sentence. A blank that becomes a surprise fee is not. Recurring amounts are the job of [explicit renewal](/patterns/explicit-renewal/), in the same moment as this total.
 
 ![A breakdown of chair, shipping, tax, and a total of $100](./figure.svg "The mandatory pieces are listed before anyone is asked to pay.")

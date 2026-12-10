@@ -7,16 +7,34 @@ import Header from './Header.astro';
 interface Props {
 	title: string;
 	description?: string;
+	documentTitle?: string;
 	image?: string;
 	noindex?: boolean;
+	canonical?: boolean;
+	ogType?: 'website' | 'article';
+	published?: string;
+	modified?: string;
 	jsonLd?: unknown;
 }
 
-const { title, description = site.description, image = '/og/site.png', noindex = false, jsonLd } = Astro.props;
+const {
+	title,
+	description = site.description,
+	documentTitle,
+	image = '/og/site.png',
+	noindex = false,
+	canonical: includeCanonical = true,
+	ogType = 'website',
+	published,
+	modified,
+	jsonLd,
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const fullTitle = documentTitle ?? (title === site.name ? title : `${title} · ${site.name}`);
 const imageAlt = `${title}. ${description}`;
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replaceAll('<', '\\u003c') : '';
 ---
 
 <!doctype html>
@@ -27,26 +45,37 @@ const imageAlt = `${title}. ${description}`;
 		<meta name="generator" content={Astro.generator} />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonical} />
+		<meta name="robots" content={robots} />
+		{includeCanonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="author" href="https://sdglhm.com" />
+		<link rel="alternate" type="application/atom+xml" title={site.name} href="/feed.xml" />
 		<meta name="theme-color" content="#f7f6f3" />
 		<meta property="og:site_name" content={site.name} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
-		<meta property="og:type" content="website" />
+		{includeCanonical && <meta property="og:url" content={canonical} />}
+		<meta property="og:type" content={ogType} />
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:alt" content={imageAlt} />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		{ogType === 'article' && published && (
+			<meta property="article:published_time" content={published} />
+		)}
+		{ogType === 'article' && published && (
+			<meta property="article:modified_time" content={modified ?? published} />
+		)}
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={fullTitle} />
 		<meta name="twitter:description" content={description} />
+		{includeCanonical && <meta name="twitter:url" content={canonical} />}
 		<meta name="twitter:image" content={imageUrl} />
 		<meta name="twitter:image:alt" content={imageAlt} />
-		{noindex && <meta name="robots" content="noindex" />}
-		{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+		{jsonLd && <script type="application/ld+json" set:html={jsonLdText} />}
 		<slot name="head" />
 	</head>
 	<body>

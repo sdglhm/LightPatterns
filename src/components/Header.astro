@@ -4,14 +4,15 @@ import Logo from './Logo.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-	{ href: '/patterns', label: 'Catalog' },
-	{ href: '/about', label: 'About' },
-	{ href: '/contribute', label: 'Contribute' },
+	{ href: '/patterns/', label: 'Catalog' },
+	{ href: '/about/', label: 'About' },
+	{ href: '/contribute/', label: 'Contribute' },
 ];
 
 function current(href: string) {
-	if (href === '/') return path === '/';
-	return path === href || path.startsWith(`${href}/`);
+	const target = href.replace(/\/$/, '') || '/';
+	if (target === '/') return path === '/';
+	return path === target || path.startsWith(`${target}/`);
 }
 ---
 

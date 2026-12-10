@@ -32,7 +32,7 @@ A hidden subscription enrolls someone in a repeating charge under a button that 
 Explicit renewal puts the repeating fact in the decision. Amount, interval, the day money will first be taken, and the place they can stop it. The button can say “Start the monthly plan.” It should not say “Start free” if the result is a paid plan that continues on its own.
 
 :::note
-A trial is still a renewal. “Free until 24 December, then $12 a month” is one sentence. The stop belongs on the plan afterward, which is [easy exit](/patterns/easy-exit).
+A trial is still a renewal. “Free until 24 December, then $12 a month” is one sentence. The stop belongs on the plan afterward, which is [easy exit](/patterns/easy-exit/).
 :::
 
 ![A trial end date, the monthly price, and a button that says Start the monthly plan](./figure.svg "The repeating charge and the first paid day are part of the offer, not a footnote.")

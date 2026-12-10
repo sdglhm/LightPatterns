@@ -7,6 +7,7 @@ import { patternMedia } from './plugins/pattern-media.mjs';
 
 export default defineConfig({
 	site: 'https://lightpatterns.dev',
+	trailingSlash: 'always',
 	integrations: [patternMedia()],
 	markdown: {
 		processor: satteri({

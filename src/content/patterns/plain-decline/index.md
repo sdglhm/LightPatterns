@@ -39,7 +39,7 @@ Both actions belong in the same step. After either one, the person continues the
 ::example{src="./example.html" title="A decline written as a choice"}
 
 :::watch
-A decline can be honestly worded and still be easy to miss. When the two actions do not look like peers, pair this with [equal weight](/patterns/equal-weight).
+A decline can be honestly worded and still be easy to miss. When the two actions do not look like peers, pair this with [equal weight](/patterns/equal-weight/).
 :::
 
 ![Send the letter and No letter as two large actions](./figure.svg "The refusal names the decision, and it sits in the same step as the offer.")

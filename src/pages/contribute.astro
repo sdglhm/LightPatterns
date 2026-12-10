@@ -1,12 +1,30 @@
 ---
 import Base from '../components/Base.astro';
 import { blobUrl, site } from '../config';
+import { breadcrumbs, pageUrl, siteGraph } from '../lib/seo';
 ---
 
 <Base
 	title="Contribute"
+	documentTitle="Contribute a pattern · Light Patterns"
 	description="Add a light pattern as a folder of markdown and media, then open a pull request."
 	image="/og/contribute.png"
+	jsonLd={siteGraph(
+		{
+			'@type': 'WebPage',
+			'@id': pageUrl('/contribute'),
+			url: pageUrl('/contribute'),
+			name: 'Contribute a pattern',
+			description: 'Add a light pattern as a folder of markdown and media, then open a pull request.',
+			inLanguage: 'en',
+			isPartOf: { '@id': `${site.url}/#website` },
+			publisher: { '@id': `${site.url}/#organization` },
+		},
+		breadcrumbs([
+			{ name: site.name, path: '/' },
+			{ name: 'Contribute', path: '/contribute' },
+		]),
+	)}
 >
 	<article class="shell page">
 		<header class="intro">
@@ -22,7 +40,7 @@ import { blobUrl, site } from '../config';
   index.md
   figure.svg</code></pre>
 		<p>
-			The folder name is the URL: <code>/patterns/plain-decline</code>. Use lowercase words separated
+			The folder name is the URL: <code>/patterns/plain-decline/</code>. Use lowercase words separated
 			by hyphens. Put every image, video, and HTML example in that folder. Do not add subfolders, and
 			do not hotlink pictures.
 		</p>
@@ -107,7 +125,7 @@ import { blobUrl, site } from '../config';
 		<h2>3. Write the explanation</h2>
 		<p>
 			After the front matter, write ordinary markdown. Start at a heading of level two. Describe the
-			situation and the interface. Link other entries with a rooted path, such as <code>/patterns/easy-exit</code>.
+			situation and the interface. Link other entries with a rooted path, such as <code>/patterns/easy-exit/</code>.
 		</p>
 		<p>A picture in the same folder, with a caption after the address:</p>
 		<pre><code>{`![Two actions of equal size](./dialog.svg "Accept and decline share one row.")`}</code></pre>

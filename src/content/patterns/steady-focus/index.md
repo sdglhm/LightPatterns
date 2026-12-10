@@ -37,7 +37,7 @@ On a payment step, the amount to be paid is the first text in the cluster that c
 On a permission step, the thing being granted is the label of the control. A graphic may illustrate it. The graphic does not replace it, and it does not move.
 
 :::watch
-Two actions drawn at different sizes are [equal weight](/patterns/equal-weight). Steady focus is the case where a third element steals the glance the decision needed.
+Two actions drawn at different sizes are [equal weight](/patterns/equal-weight/). Steady focus is the case where a third element steals the glance the decision needed.
 :::
 
 ![A pay step whose heading is the total, with no offer covering it](./figure.svg "The amount sits where the person looks, in the same cluster as Pay.")

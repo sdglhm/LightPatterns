@@ -31,6 +31,6 @@ Visual interference does not change the words. It changes whether the words can 
 
 Equal weight draws both real actions as real actions. Similar size, similar contrast, a hit area that suits a finger, in the same cluster. Required information uses the contrast of the body text and sits in the flow, not in a footer at the moment of the decision.
 
-The words are still the job of [straight question](/patterns/straight-question) and [plain decline](/patterns/plain-decline). This pattern is the drawing. A promotion that is hard to distinguish from the product is also a labeling problem, covered by [labeled promotion](/patterns/labeled-promotion).
+The words are still the job of [straight question](/patterns/straight-question/) and [plain decline](/patterns/plain-decline/). This pattern is the drawing. A promotion that is hard to distinguish from the product is also a labeling problem, covered by [labeled promotion](/patterns/labeled-promotion/).
 
 ![Accept and Decline as two outlined buttons of the same size](./figure.svg "The two actions share a size, a contrast, and a place.")

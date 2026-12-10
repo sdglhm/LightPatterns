@@ -33,6 +33,6 @@ Easy exit puts cancel on the plan itself. If they joined in the product, they ca
 
 ::example{src="./example.html" title="Cancel from the plan, then confirm on the next screen"}
 
-A reminder of what they will lose can be factual: the date, the files, the price. It is a different pattern when the reminder insults them. That belongs with [plain decline](/patterns/plain-decline). Saving an offer for people who ask to leave is fine when the cancel control remains on the screen.
+A reminder of what they will lose can be factual: the date, the files, the price. It is a different pattern when the reminder insults them. That belongs with [plain decline](/patterns/plain-decline/). Saving an offer for people who ask to leave is fine when the cancel control remains on the screen.
 
 ![A plan summary with a Cancel plan button at the same scale as the plan name](./figure.svg "Cancel is on the plan, at the size of a real control.")
