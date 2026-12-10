@@ -1,0 +1,28 @@
+---
+import type { Pattern } from '../lib/patterns';
+import PatternPreview from './PatternPreview.astro';
+
+interface Props {
+	patterns: Pattern[];
+	compact?: boolean;
+}
+
+const { patterns, compact = false } = Astro.props;
+---
+
+<ul class:list={['cards', { compact }]}>
+	{
+		patterns.map((pattern) => (
+			<li>
+				<a href={`/patterns/${pattern.id}`} data-tags={pattern.data.tags.join(' ')}>
+					<PatternPreview slug={pattern.id} title={pattern.data.title} />
+					<div class="card-copy">
+						<p class="counters">{pattern.data.counters}</p>
+						<h2>{pattern.data.title}</h2>
+						<p class="line">{pattern.data.summary}</p>
+					</div>
+				</a>
+			</li>
+		))
+	}
+</ul>

@@ -1,0 +1,33 @@
+name: Propose a pattern
+description: Suggest a light pattern. The catalog entry itself is added in a pull request.
+title: "Pattern: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A suggestion starts the conversation. The entry is a folder of markdown and media, sent as a pull request. See CONTRIBUTING.md.
+  - type: input
+    id: name
+    attributes:
+      label: Pattern name
+    validations:
+      required: true
+  - type: input
+    id: counters
+    attributes:
+      label: Which deceptive pattern does it answer?
+    validations:
+      required: true
+  - type: textarea
+    id: principle
+    attributes:
+      label: Principle
+      description: One sentence someone could repeat.
+    validations:
+      required: true
+  - type: textarea
+    id: moves
+    attributes:
+      label: What should the interface do?
+    validations:
+      required: true

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Placeholder figure</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <text x="380" y="230" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" fill="#1a1a1a">Replace this drawing</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "name": "lightpatterns",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "An open catalog of light patterns for interface design.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:embeds": "node scripts/check-embeds.mjs",
+    "new-pattern": "node scripts/new-pattern.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@fontsource-variable/geist": "^5.3.1",
+    "astro": "^7.5.0",
+    "satteri": "^0.11.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

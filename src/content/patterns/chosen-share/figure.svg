@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Chosen share</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <text x="64" y="130" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="600" fill="#1a1a1a">Who receives this</text>
+  <rect x="64" y="164" width="28" height="28" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="108" y="184" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Public on your profile</text>
+  <rect x="64" y="214" width="28" height="28" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="108" y="234" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Used for ads</text>
+  <text x="64" y="290" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Both are off until you turn one on.</text>
+</svg>

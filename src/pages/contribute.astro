@@ -1,0 +1,173 @@
+---
+import Base from '../components/Base.astro';
+import { blobUrl, site } from '../config';
+---
+
+<Base
+	title="Contribute"
+	description="Add a light pattern as a folder of markdown and media, then open a pull request."
+>
+	<article class="shell page">
+		<header class="intro">
+			<h1>Contribute</h1>
+			<p>An entry is a folder. The status field is the publish switch.</p>
+		</header>
+		<div class="study stack">
+		<h2>1. Make the folder</h2>
+		<p>From a checkout of the repository:</p>
+		<pre><code>npm run new-pattern -- plain-decline</code></pre>
+		<p>That copies <code>templates/pattern</code> to:</p>
+		<pre class="tree"><code>src/content/patterns/plain-decline/
+  index.md
+  figure.svg</code></pre>
+		<p>
+			The folder name is the URL: <code>/patterns/plain-decline</code>. Use lowercase words separated
+			by hyphens. Put every image, video, and HTML example in that folder. Do not add subfolders, and
+			do not hotlink pictures.
+		</p>
+
+		<h2>2. Fill in the record</h2>
+		<p>
+			<code>index.md</code> starts with front matter. These fields are checked on every build.
+		</p>
+		<div>
+			<table>
+				<thead>
+					<tr>
+						<th>Field</th>
+						<th>What it is</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><code>title</code></td>
+						<td>The pattern name.</td>
+					</tr>
+					<tr>
+						<td><code>summary</code></td>
+						<td>One or two sentences for the catalog.</td>
+					</tr>
+					<tr>
+						<td><code>principle</code></td>
+						<td>The rule, written so a person can repeat it.</td>
+					</tr>
+					<tr>
+						<td><code>status</code></td>
+						<td><code>draft</code>, <code>in-review</code>, or <code>published</code>.</td>
+					</tr>
+					<tr>
+						<td><code>order</code></td>
+						<td>A unique number. New entries can take the next free number.</td>
+					</tr>
+					<tr>
+						<td><code>counters</code></td>
+						<td>The deceptive pattern this entry answers.</td>
+					</tr>
+					<tr>
+						<td><code>countersUrl</code></td>
+						<td>A link to that pattern’s public description.</td>
+					</tr>
+					<tr>
+						<td><code>tags</code></td>
+						<td>One or more of attention, choice, money, language, consent, account, ads.</td>
+					</tr>
+					<tr>
+						<td><code>moves</code></td>
+						<td>What the interface should do. At least two items.</td>
+					</tr>
+					<tr>
+						<td><code>avoid</code></td>
+						<td>What recreates the deceptive pattern. At least two items.</td>
+					</tr>
+					<tr>
+						<td><code>sources</code></td>
+						<td>Title and URL for each source.</td>
+					</tr>
+					<tr>
+						<td><code>related</code></td>
+						<td>Optional slugs of other entries in this catalog.</td>
+					</tr>
+					<tr>
+						<td><code>authors</code></td>
+						<td>Optional name and URL. Add yourself when the entry is yours.</td>
+					</tr>
+					<tr>
+						<td><code>created</code></td>
+						<td>A date, <code>YYYY-MM-DD</code>.</td>
+					</tr>
+					<tr>
+						<td><code>updated</code></td>
+						<td>Optional date of a meaningful revision.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2>3. Write the explanation</h2>
+		<p>
+			After the front matter, write ordinary markdown. Start at a heading of level two. Describe the
+			situation and the interface. Link other entries with a rooted path, such as <code>/patterns/easy-exit</code>.
+		</p>
+		<p>A picture in the same folder, with a caption after the address:</p>
+		<pre><code>{`![Two actions of equal size](./dialog.svg "Accept and decline share one row.")`}</code></pre>
+		<p>
+			The text in brackets is the description. The text in quotes is the caption. Remote image URLs
+			fail the build.
+		</p>
+
+		<h2>4. Embeds</h2>
+		<p>Put each of these on its own line. Close a callout with <code>:::</code>.</p>
+		<pre><code>{`:::note
+A short aside the reader can use.
+:::
+
+:::watch
+A place this pattern gets confused with another.
+:::
+
+::example{src="./example.html" title="Try the dialog"}
+
+::video{src="./clip.mp4" caption="Canceling takes one screen"}
+
+::youtube{id="VIDEO_ID" title="What the viewer will see"}
+
+::vimeo{id="123456789" title="What the viewer will see"}
+
+::embed{src="https://codepen.io/team/embed/slug" title="A demo"}`}</code></pre>
+		<p>
+			<code>::example</code> inlines the HTML into a sandboxed frame. Keep the example
+			self-contained: its CSS and script live in that one file. Video files are served from the
+			pattern folder. YouTube, Vimeo, and CodePen are the only outside embeds.
+		</p>
+
+		<h2>5. Open the pull request</h2>
+		<ol>
+			<li>Set <code>status</code> to <code>in-review</code>.</li>
+			<li>Run <code>npm run check:embeds</code> and <code>npm run build</code>.</li>
+			<li>Push a branch and open a pull request. The checklist is in the template.</li>
+			<li>
+				A maintainer sets <code>status</code> to <code>published</code> when the entry should appear
+				on the site. Merging while it is still <code>in-review</code> leaves it out of the catalog.
+			</li>
+		</ol>
+		<p>
+			<code>npm run dev</code> shows drafts and in-review entries on your machine, with a banner.
+			Preview hosts can set <code>PATTERN_PREVIEW=1</code> to build in-review pages without listing
+			them as published.
+		</p>
+		<p>
+			Write in your own words. Only add images and recordings you made, or have the right to submit
+			under CC BY 4.0. A screenshot of someone else’s product usually fails that test. A diagram you
+			drew does not.
+		</p>
+		<p>
+			<a class="button" href={blobUrl('templates/pattern/index.md')}>Read the template on GitHub</a>
+		</p>
+		<p>
+			The repository is <a href={site.repo}>{site.repo}</a>. A suggestion that is not ready to be an
+			entry can start as a <a href={`${site.repo}/issues/new?template=propose-pattern.yml`}>GitHub issue</a>. The entry
+			itself still lands as a pull request.
+		</p>
+		</div>
+	</article>
+</Base>

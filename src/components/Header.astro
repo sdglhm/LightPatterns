@@ -1,0 +1,34 @@
+---
+import { site } from '../config';
+import Logo from './Logo.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+	{ href: '/patterns', label: 'Catalog' },
+	{ href: '/about', label: 'About' },
+	{ href: '/contribute', label: 'Contribute' },
+];
+
+function current(href: string) {
+	if (href === '/') return path === '/';
+	return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+	<div class="shell">
+		<a class="brand" href="/">
+			<Logo />
+			<span>{site.name}</span>
+		</a>
+		<nav class="nav" aria-label="Primary">
+			{
+				links.map((link) => (
+					<a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>
+						{link.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

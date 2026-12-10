@@ -1,0 +1,29 @@
+---
+import Base from '../../components/Base.astro';
+import PatternBrowser from '../../components/PatternBrowser.astro';
+import PatternIndex from '../../components/PatternIndex.astro';
+import { loadPatterns } from '../../lib/patterns';
+
+const { published, pending } = await loadPatterns();
+const working = import.meta.env.DEV ? pending : [];
+---
+
+<Base title="Catalog" description="Every light pattern in the catalog, and the deceptive pattern it answers.">
+	<div class="shell page" data-catalog>
+		<header class="intro">
+			<h1>Catalog</h1>
+			<p>Same list as the home page, with a tag filter. The line above each title is the deceptive pattern it answers.</p>
+		</header>
+		<PatternBrowser patterns={published} filters />
+		{
+			working.length > 0 && (
+				<>
+					<div class="section-head">
+						<h2>In this working copy</h2>
+					</div>
+					<PatternIndex patterns={working} />
+				</>
+			)
+		}
+	</div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import { site } from '../config';
+---
+
+<footer class="site-footer">
+	<div class="shell">
+		<p>
+			<a href={site.url}>{site.name}</a> · <a href={site.alias}>lightpattern.dev</a> redirects here
+		</p>
+		<p>
+			Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code <a href={`${site.repo}/blob/${site.branch}/LICENSE`}>MIT</a>
+		</p>
+	</div>
+</footer>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Earned proof</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <rect x="64" y="120" width="632" height="200" rx="16" fill="#f4f3ef"/><text x="88" y="170" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" fill="#1a1a1a">“The shade is warmer than the photo.”</text><text x="88" y="230" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Mina K. · verified purchase · 2 March</text><text x="88" y="268" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="700" fill="#1d6a45">Unpaid review</text>
+</svg>

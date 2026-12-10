@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Billing</title>
+		<style>
+			:root { color-scheme: light; }
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				background: #f7f6f3;
+				color: #1a1a1a;
+				font-family: ui-sans-serif, system-ui, sans-serif;
+			}
+			main {
+				width: min(520px, calc(100% - 2rem));
+				background: #fff;
+				border-radius: 16px;
+				padding: 1.4rem;
+				border: 1px solid rgba(26, 26, 26, 0.08);
+				box-shadow: 0 16px 40px rgba(26, 26, 26, 0.06);
+			}
+			h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.03em; font-weight: 560; }
+			.row, .actions { display: flex; justify-content: space-between; gap: 0.8rem; align-items: center; }
+			.price { margin: 0.35rem 0 0; color: #6f6e68; }
+			button {
+				min-height: 48px;
+				padding: 0 1rem;
+				border-radius: 10px;
+				border: 1px solid #1a1a1a;
+				background: #fff;
+				color: #1a1a1a;
+				font: 540 1rem/1.2 inherit;
+				letter-spacing: -0.02em;
+				cursor: pointer;
+			}
+			.solid { background: #1a1a1a; color: #fff; }
+			.actions { margin-top: 1rem; }
+			.actions button { flex: 1; }
+			button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+			p { line-height: 1.45; }
+		</style>
+	</head>
+	<body>
+		<main id="billing">
+			<div class="row">
+				<div>
+					<h1>Studio plan</h1>
+					<p class="price">$12 a month · renews on 10 January</p>
+				</div>
+				<button type="button" id="cancel">Cancel plan</button>
+			</div>
+		</main>
+		<script>
+			document.querySelector('#cancel').addEventListener('click', () => {
+				document.querySelector('#billing').innerHTML =
+					'<h1>Cancel Studio</h1>' +
+					'<p>The plan ends on 10 January. You keep access until then. We will not start another charge.</p>' +
+					'<div class="actions">' +
+					'<button type="button" class="solid" id="confirm">Confirm cancellation</button>' +
+					'<button type="button" id="keep">Keep the plan</button>' +
+					'</div>';
+				document.querySelector('#confirm').addEventListener('click', () => {
+					document.querySelector('#billing').innerHTML =
+						'<h1>Studio is set to end</h1><p>10 January is the last day. A receipt is in Billing.</p>';
+				});
+				document.querySelector('#keep').addEventListener('click', () => location.reload());
+			});
+		</script>
+	</body>
+</html>

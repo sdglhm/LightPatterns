@@ -1,0 +1,69 @@
+---
+import Base from '../components/Base.astro';
+import { site } from '../config';
+---
+
+<Base
+	title="About"
+	description="What a light pattern is, which deceptive patterns it answers, and how this catalog stays open."
+>
+	<article class="shell page">
+		<header class="intro">
+			<h1>About</h1>
+			<p>Patterns you can specify, review, and ship. Each one keeps a choice visible.</p>
+		</header>
+		<div class="study stack">
+		<h2>Deceptive patterns</h2>
+		<p>
+			In 2010 Harry Brignull gave the name dark patterns to interface tricks that push a person into
+			something they did not set out to do. The research and the legal record now usually say
+			deceptive patterns. The maintained public list lives at <a href="https://deceptive.design/types/browse/">deceptive.design</a>. This site does not copy
+			that writing. It links each type and describes the interface move to use instead.
+		</p>
+		<p>
+			The first eighteen entries follow that list, in the same order, including addictive design and
+			currency confusion. Later entries answer patterns that list no longer shows as its own type,
+			including bait and switch, privacy zuckering, and friend spam, plus bundled consent.
+		</p>
+
+		<h2>Why “light”</h2>
+		<p>
+			The name matches the domains: lightpatterns.dev is this site, and lightpattern.dev should
+			redirect to it. “Light” here means the choice is lit well enough to see. It is not a claim
+			that the interface is morally finished, and it is not a visual theme.
+		</p>
+		<p>
+			Researchers also use the term bright patterns. Hauke Sandhaus’s 2023 paper <a href="https://arxiv.org/abs/2304.01157">Promoting Bright Patterns</a> defines them as
+			persuasive interface elements that favor a person’s longer-term goals over an impulse and over
+			the business’s short-term gain. Examples collected at <a href="https://brightpatterns.org/">brightpatterns.org</a> include extra friction before a
+			harmful act, usage limits, and explanations of a recommendation. That is a wider and stricter
+			idea than “the absence of a trick.”
+		</p>
+		<p>
+			This catalog stays narrower. A light pattern is the honest version of a known deceptive move:
+			the price is the price, the decline says decline, the cancel path is in the product. Some
+			entries sit near a bright pattern (easy exit, neutral default). They are written here as
+			interface guidance, in our own words, so a pull request can change them.
+		</p>
+
+		<h2>What goes in an entry</h2>
+		<p>
+			The front matter is the record: the principle, the deceptive pattern it answers, what to do,
+			what to keep out, and the status. The markdown is the explanation. Images, video, and an HTML
+			example live in the same folder as <code>index.md</code>. Nothing in the body should depend on
+			a file hosted somewhere else, except an embed from YouTube, Vimeo, or CodePen.
+		</p>
+
+		<h2>How a pattern gets published</h2>
+		<p>
+			Someone opens a pull request with <code>status: in-review</code>. The build checks the shape of
+			the entry. A maintainer sets <code>status: published</code> when it joins the catalog. Until
+			then the public site does not list it. Drafts are for local writing. Run <code>npm run dev</code>
+			to see them.
+		</p>
+		<p>
+			The words in <code>src/content</code> and <code>templates/pattern</code> are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The code is <a href={`${site.repo}/blob/${site.branch}/LICENSE`}>MIT</a>.
+		</p>
+		</div>
+	</article>
+</Base>

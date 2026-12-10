@@ -1,0 +1,157 @@
+---
+import PatternIndex from './PatternIndex.astro';
+import type { Pattern } from '../lib/patterns';
+import { patternTags, tagLabels } from '../lib/tags';
+
+interface Props {
+	patterns: Pattern[];
+	filters?: boolean;
+}
+
+const { patterns, filters = false } = Astro.props;
+const usedTags = patternTags.filter((tag) =>
+	patterns.some((pattern) => pattern.data.tags.includes(tag)),
+);
+---
+
+<div data-browser data-page-size="6">
+	{
+		filters && (
+			<div class="filters" data-filters>
+				<button type="button" data-tag="all" aria-pressed="true">
+					All
+				</button>
+				{usedTags.map((tag) => (
+					<button type="button" data-tag={tag} aria-pressed="false">
+						{tagLabels[tag]}
+					</button>
+				))}
+			</div>
+		)
+	}
+	<PatternIndex patterns={patterns} />
+	<p class="empty" data-empty hidden>
+		Nothing in this tag yet.
+	</p>
+	<nav class="pages" data-pages aria-label="Pages" hidden></nav>
+</div>
+
+<script>
+	const sizeOf = (root: HTMLElement) => {
+		const size = Number(root.dataset.pageSize);
+		return Number.isInteger(size) && size > 0 ? size : 6;
+	};
+
+	const setup = (root: HTMLElement) => {
+		const list = root.querySelector<HTMLElement>('.cards');
+		if (!list) return;
+		const rows = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+		const empty = root.querySelector<HTMLElement>('[data-empty]');
+		const nav = root.querySelector<HTMLElement>('[data-pages]');
+		const tagButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+		const pageSize = sizeOf(root);
+		let tag = 'all';
+		let page = 1;
+
+		const hits = () =>
+			rows.filter((row) => {
+				if (tag === 'all') return true;
+				const tags = row.querySelector('a')?.dataset.tags?.split(' ') ?? [];
+				return tags.includes(tag);
+			});
+
+		const button = (label: string, go: () => void, current = false, disabled = false) => {
+			const control = document.createElement('button');
+			control.type = 'button';
+			control.textContent = label;
+			control.disabled = disabled;
+			if (current) control.setAttribute('aria-current', 'page');
+			control.addEventListener('click', go);
+			return control;
+		};
+
+		const render = (updateUrl: boolean, scroll: boolean) => {
+			const matched = hits();
+			const pages = Math.max(1, Math.ceil(matched.length / pageSize));
+			page = Math.min(Math.max(1, page), pages);
+			rows.forEach((row) => {
+				const index = matched.indexOf(row);
+				if (index < 0) {
+					row.setAttribute('data-excluded', '');
+					row.hidden = true;
+					return;
+				}
+				row.removeAttribute('data-excluded');
+				row.hidden = Math.floor(index / pageSize) + 1 !== page;
+			});
+			if (empty) empty.hidden = matched.length !== 0;
+			tagButtons.forEach((control) => {
+				control.setAttribute('aria-pressed', String(control.dataset.tag === tag));
+			});
+			if (nav) {
+				nav.replaceChildren();
+				nav.hidden = pages < 2;
+				if (pages > 1) {
+					nav.append(
+						button('Previous', () => {
+							page -= 1;
+							render(true, true);
+						}, false, page === 1),
+					);
+					for (let number = 1; number <= pages; number += 1) {
+						const current = number;
+						nav.append(
+							button(String(current), () => {
+								if (current === page) return;
+								page = current;
+								render(true, true);
+							}, current === page),
+						);
+					}
+					nav.append(
+						button('Next', () => {
+							page += 1;
+							render(true, true);
+						}, false, page === pages),
+					);
+				}
+			}
+			if (updateUrl) {
+				const url = new URL(location.href);
+				if (tagButtons.length === 0 || tag === 'all') url.searchParams.delete('tag');
+				else url.searchParams.set('tag', tag);
+				if (page <= 1) url.searchParams.delete('page');
+				else url.searchParams.set('page', String(page));
+				history.pushState(null, '', url);
+			}
+			if (scroll) {
+				const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+			}
+		};
+
+		const read = () => {
+			const params = new URLSearchParams(location.search);
+			const asked = params.get('tag');
+			tag =
+				asked && tagButtons.some((control) => control.dataset.tag === asked) ? asked : 'all';
+			const askedPage = Number(params.get('page'));
+			page = Number.isInteger(askedPage) && askedPage > 0 ? askedPage : 1;
+			render(false, false);
+		};
+
+		tagButtons.forEach((control) => {
+			control.addEventListener('click', () => {
+				const next = control.dataset.tag ?? 'all';
+				if (next === tag) return;
+				tag = next;
+				page = 1;
+				render(true, false);
+			});
+		});
+		window.addEventListener('popstate', read);
+		read();
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-browser]').forEach(setup);
+</script>

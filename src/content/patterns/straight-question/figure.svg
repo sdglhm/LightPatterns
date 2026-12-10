@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Straight question</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <rect x="64" y="180" width="28" height="28" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/><text x="108" y="202" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" fill="#1a1a1a">Send me the weekly letter</text><text x="64" y="250" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Checked means the letter starts. Unchecked means it does not.</text>
+</svg>

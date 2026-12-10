@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Same door</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <text x="64" y="140" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Connected apps</text>
+  <rect x="64" y="168" width="632" height="96" rx="14" fill="#f4f3ef"/>
+  <text x="88" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="600" fill="#1a1a1a">Calendar</text>
+  <text x="88" y="236" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Connected</text>
+  <rect x="470" y="192" width="190" height="52" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="565" y="224" font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">Disconnect</text>
+</svg>

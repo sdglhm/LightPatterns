@@ -1,0 +1,537 @@
+---
+interface Props {
+	slug: string;
+	title: string;
+	large?: boolean;
+}
+
+const { slug, title, large = false } = Astro.props;
+---
+
+<div class:list={['stage', { 'stage-lg': large }]} aria-hidden="true">
+	<div class="window">
+		{
+			slug === 'room-to-stop' && (
+				<>
+					<p class="k">Session</p>
+					<div class="split">
+						<p class="time">24:10</p>
+						<span class="btn solid">Stop</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'open-comparison' && (
+				<div class="cols">
+					<div>
+						<p class="k">Monthly</p>
+						<p class="h">$12</p>
+						<p class="sub">Cancel anytime</p>
+					</div>
+					<div>
+						<p class="k">Yearly</p>
+						<p class="h">$10</p>
+						<p class="sub">Cancel anytime</p>
+					</div>
+				</div>
+			)
+		}
+		{
+			slug === 'plain-decline' && (
+				<>
+					<p class="k">Weekly notes</p>
+					<p class="h">One letter a week</p>
+					<div class="actions">
+						<span class="btn solid">Send the letter</span>
+						<span class="btn quiet">No letter</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'real-money' && (
+				<>
+					<p class="k">Add funds</p>
+					<div class="split end">
+						<p class="h">500 coins</p>
+						<p class="h">$4.99</p>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'labeled-promotion' && (
+				<>
+					<p class="pill">Ad</p>
+					<p class="h">Field notes, weekly</p>
+					<p class="sub">A letter about the work.</p>
+				</>
+			)
+		}
+		{
+			slug === 'true-stock' && (
+				<>
+					<p class="k">Wool cap</p>
+					<p class="h">4 left in this size</p>
+					<p class="sub">Counted from inventory</p>
+				</>
+			)
+		}
+		{
+			slug === 'earned-proof' && (
+				<>
+					<p class="h">4.8 · 128 reviews</p>
+					<p class="sub">Verified buyers</p>
+					<p class="quote">“Held up after a year.”</p>
+				</>
+			)
+		}
+		{
+			slug === 'honest-timing' && (
+				<>
+					<p class="k">Checkout</p>
+					<p class="h">Ends 12:30</p>
+					<p class="sub">After that, the price returns to $48.</p>
+				</>
+			)
+		}
+		{
+			slug === 'voluntary-step' && (
+				<>
+					<p class="h">Create your account</p>
+					<div class="actions">
+						<span class="btn solid">Continue</span>
+					</div>
+					<div class="ask">
+						<p>Share with a friend</p>
+						<p class="sub">Optional</p>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'easy-exit' && (
+				<>
+					<p class="k">Billing</p>
+					<div class="split">
+						<div>
+							<p class="h">Studio plan</p>
+							<p class="sub">$12 a month</p>
+						</div>
+						<span class="btn quiet">Cancel plan</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'price-up-front' && (
+				<>
+					<p class="k">Today</p>
+					<div class="lines">
+						<p class="line"><span>Fare</span><span>$42</span></p>
+						<p class="line"><span>Airport fee</span><span>$8</span></p>
+						<p class="line total"><span>Total</span><strong>$50</strong></p>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'explicit-renewal' && (
+				<>
+					<p class="h">$9 per month</p>
+					<p class="sub">Renews 10 January</p>
+					<p class="sub">Cancel in Billing</p>
+				</>
+			)
+		}
+		{
+			slug === 'quiet-enough' && (
+				<>
+					<p class="k">Notes</p>
+					<p class="h">The page you opened</p>
+					<div class="ask row">
+						<p>Shared folders are new</p>
+						<span class="btn quiet">Not now</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'clear-path' && (
+				<>
+					<p class="k">Settings</p>
+					<p class="line menu"><span>Export my data</span><span class="chev">→</span></p>
+				</>
+			)
+		}
+		{
+			slug === 'neutral-default' && (
+				<>
+					<p class="k">Checkout</p>
+					<div class="check">
+						<span class="box"></span>
+						<span>
+							Travel insurance · $12
+							<small>Optional, starts off</small>
+						</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'nothing-extra' && (
+				<>
+					<p class="k">Your order</p>
+					<div class="lines">
+						<p class="line"><span>Wool cap</span><span>$48</span></p>
+						<p class="line total"><span>Total</span><strong>$48</strong></p>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'straight-question' && (
+				<>
+					<p class="h">Delete this project?</p>
+					<div class="actions">
+						<span class="btn quiet">Keep</span>
+						<span class="btn solid">Delete</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'same-result' && (
+				<>
+					<p class="k">Update ready</p>
+					<p class="h">Close</p>
+					<p class="sub">Dismisses this. Does not install.</p>
+				</>
+			)
+		}
+		{
+			slug === 'open-trial' && (
+				<>
+					<p class="k">Trial</p>
+					<p class="h">Free until 10 Jan</p>
+					<p class="sub">Then $9 a month, if you continue.</p>
+					<div class="actions">
+						<span class="btn quiet">End trial</span>
+						<span class="btn solid">Continue</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'picked-contacts' && (
+				<>
+					<p class="k">Invite</p>
+					<p class="h">Sam only</p>
+					<p class="sub">“Sam, want to look at this?”</p>
+					<div class="actions">
+						<span class="btn solid">Send to Sam</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'steady-focus' && (
+				<>
+					<p class="k">Pay</p>
+					<p class="h">$48 total</p>
+					<p class="sub">Shipping is included.</p>
+				</>
+			)
+		}
+		{
+			slug === 'chosen-share' && (
+				<>
+					<p class="k">Who receives this</p>
+					<div class="check">
+						<span class="box"></span>
+						<span>
+							Public profile
+							<small>Off</small>
+						</span>
+					</div>
+					<div class="check">
+						<span class="box"></span>
+						<span>
+							Used for ads
+							<small>Off</small>
+						</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'same-door' && (
+				<>
+					<p class="k">Connected apps</p>
+					<div class="split">
+						<div>
+							<p class="h">Calendar</p>
+							<p class="sub">Connected</p>
+						</div>
+						<span class="btn quiet">Disconnect</span>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'separate-yes' && (
+				<>
+					<p class="k">Email</p>
+					<div class="lines">
+						<p class="line">
+							<span>From us</span>
+							<span>Off</span>
+						</p>
+						<p class="line">
+							<span>From partners</span>
+							<span>Off</span>
+						</p>
+					</div>
+				</>
+			)
+		}
+		{
+			slug === 'equal-weight' && (
+				<>
+					<p class="h">Save a copy?</p>
+					<div class="actions">
+						<span class="btn quiet">Save</span>
+						<span class="btn quiet">Don't save</span>
+					</div>
+				</>
+			)
+		}
+		{
+			![
+				'room-to-stop',
+				'open-comparison',
+				'plain-decline',
+				'real-money',
+				'labeled-promotion',
+				'true-stock',
+				'earned-proof',
+				'honest-timing',
+				'voluntary-step',
+				'easy-exit',
+				'price-up-front',
+				'explicit-renewal',
+				'quiet-enough',
+				'clear-path',
+				'neutral-default',
+				'nothing-extra',
+				'straight-question',
+				'equal-weight',
+				'same-result',
+				'open-trial',
+				'picked-contacts',
+				'steady-focus',
+				'chosen-share',
+				'same-door',
+				'separate-yes',
+			].includes(slug) && (
+				<>
+					<p class="k">Pattern</p>
+					<p class="h">{title}</p>
+				</>
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.stage {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 10;
+		border-radius: 18px;
+		background:
+			radial-gradient(90% 80% at 50% -10%, #fbfaf7 0%, #e6e4de 72%);
+		overflow: hidden;
+		user-select: none;
+	}
+
+	.window {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: 84%;
+		min-height: 64%;
+		padding: 1.05rem 1.1rem;
+		border-radius: 16px;
+		background: #fff;
+		color: #1a1a1a;
+		box-shadow:
+			0 0 0 1px rgba(20, 20, 20, 0.05),
+			0 18px 40px rgba(20, 20, 20, 0.07);
+		font-size: 13px;
+		line-height: 1.35;
+		letter-spacing: -0.011em;
+	}
+
+	.stage-lg .window {
+		width: min(86%, 520px);
+		min-height: 58%;
+		padding: 1.4rem 1.45rem;
+		border-radius: 18px;
+		font-size: 16px;
+	}
+
+	.k,
+	.sub,
+	.quote,
+	small {
+		margin: 0;
+		color: #6f6e68;
+	}
+
+	.k { margin-bottom: 0.35em; }
+
+	.h,
+	.time {
+		margin: 0;
+		font-weight: 560;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+	}
+
+	.h { font-size: 1.12em; }
+
+	.time {
+		font-size: 1.7em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.sub,
+	.quote { margin-top: 0.3em; }
+
+	.quote { font-size: 0.95em; }
+
+	.pill {
+		display: inline-block;
+		margin: 0 0 0.55em;
+		padding: 0.12em 0.45em;
+		border: 1px solid rgba(26, 26, 26, 0.22);
+		border-radius: 999px;
+		color: #6f6e68;
+		font-size: 0.68em;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.actions,
+	.split,
+	.lines,
+	.check,
+	.ask {
+		margin-top: 0.8em;
+	}
+
+	.actions { display: flex; gap: 0.4em; }
+
+	.btn {
+		display: inline-flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.05em;
+		padding: 0 0.65em;
+		border: 1px solid #1a1a1a;
+		border-radius: 8px;
+		font-weight: 540;
+		letter-spacing: -0.015em;
+		white-space: nowrap;
+	}
+
+	.btn.solid { background: #1a1a1a; color: #fff; }
+
+	.btn.quiet { background: #fff; color: #1a1a1a; }
+
+	.split {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8em;
+	}
+
+	.split .btn { flex: none; }
+
+	.split.end { align-items: baseline; }
+
+	.cols {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.45em;
+	}
+
+	.cols > div {
+		padding: 0.7em 0.7em 0.75em;
+		border-radius: 10px;
+		background: #f6f5f2;
+	}
+
+	.cols .h { font-size: 1.25em; }
+
+	.lines { display: grid; gap: 0.32em; }
+
+	.line {
+		display: flex;
+		justify-content: space-between;
+		gap: 1em;
+		margin: 0;
+	}
+
+	.line.total {
+		margin-top: 0.15em;
+		padding-top: 0.4em;
+		border-top: 1px solid rgba(26, 26, 26, 0.1);
+		font-weight: 560;
+	}
+
+	.line.menu {
+		margin-top: 0.65em;
+		padding: 0.65em 0.75em;
+		border-radius: 10px;
+		background: #f6f5f2;
+	}
+
+	.chev { color: #6f6e68; }
+
+	.check { display: flex; align-items: flex-start; gap: 0.55em; }
+
+	.box {
+		width: 0.95em;
+		height: 0.95em;
+		margin-top: 0.15em;
+		border: 1px solid #1a1a1a;
+		border-radius: 3px;
+		flex: none;
+	}
+
+	.check small,
+	.ask .sub { display: block; margin-top: 0.12em; }
+
+	.ask {
+		padding: 0.6em 0.7em;
+		border-radius: 10px;
+		background: #f6f5f2;
+	}
+
+	.ask p { margin: 0; }
+
+	.ask.row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6em;
+	}
+
+	.ask .btn { flex: none; }
+</style>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Quiet enough</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <rect x="64" y="110" width="632" height="72" rx="12" fill="#f4f3ef"/><text x="84" y="152" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Shared folders are new</text><rect x="520" y="124" width="150" height="44" rx="12" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/><text x="595" y="152" font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">Not now</text><rect x="64" y="210" width="632" height="160" rx="16" fill="#fff" stroke="#e4e2dc"/><text x="84" y="300" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" fill="#1a1a1a">The document they opened</text>
+</svg>

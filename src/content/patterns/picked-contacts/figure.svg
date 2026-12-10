@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Picked contacts</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <text x="64" y="120" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="600" fill="#1a1a1a">Invite</text>
+  <rect x="64" y="148" width="28" height="28" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="108" y="168" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Ada</text>
+  <rect x="64" y="192" width="28" height="28" rx="6" fill="#1a1a1a"/>
+  <text x="108" y="212" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Sam</text>
+  <text x="64" y="260" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Note: Sam, want to look at this?</text>
+  <rect x="64" y="284" width="280" height="64" rx="12" fill="#1a1a1a"/>
+  <text x="204" y="322" font-family="ui-sans-serif,system-ui,sans-serif" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Send to Sam</text>
+</svg>

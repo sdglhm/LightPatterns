@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img">
+  <title>Open comparison</title>
+  <rect width="760" height="460" fill="#eceae4"/>
+  <rect x="28" y="24" width="704" height="412" rx="22" fill="#ffffff" stroke="#1a1a1a" stroke-opacity="0.14"/>
+  <circle cx="56" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="74" cy="52" r="5" fill="#e4e2dc"/>
+  <circle cx="92" cy="52" r="5" fill="#e4e2dc"/>
+  <text x="200" y="120" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#1a1a1a">Lamp A</text><text x="480" y="120" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#1a1a1a">Lamp B</text><line x1="64" y1="142" x2="696" y2="142" stroke="#e4e2dc"/><text x="64" y="170" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Price</text><text x="200" y="170" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">$48</text><text x="480" y="170" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">$52</text><line x1="64" y1="206" x2="696" y2="206" stroke="#e4e2dc"/><text x="64" y="234" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Delivery</text><text x="200" y="234" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Thursday</text><text x="480" y="234" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">Tomorrow</text><line x1="64" y1="270" x2="696" y2="270" stroke="#e4e2dc"/><text x="64" y="298" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#6f6e68">Returns</text><text x="200" y="298" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">30 days</text><text x="480" y="298" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" fill="#1a1a1a">30 days</text>
+</svg>

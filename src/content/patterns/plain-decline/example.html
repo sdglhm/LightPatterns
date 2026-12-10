@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Weekly field notes</title>
+		<style>
+			:root { color-scheme: light; }
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				background: #f7f6f3;
+				color: #1a1a1a;
+				font-family: ui-sans-serif, system-ui, sans-serif;
+			}
+			form, .done {
+				width: min(460px, calc(100% - 2rem));
+				background: #fff;
+				border-radius: 16px;
+				padding: 1.4rem;
+				border: 1px solid rgba(26, 26, 26, 0.08);
+				box-shadow: 0 16px 40px rgba(26, 26, 26, 0.06);
+			}
+			h1 { font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.03em; font-weight: 560; margin: 0 0 0.4rem; }
+			p { margin: 0 0 1.15rem; color: #6f6e68; }
+			.actions { display: flex; gap: 0.6rem; }
+			button {
+				flex: 1;
+				min-height: 48px;
+				border-radius: 10px;
+				border: 1px solid #1a1a1a;
+				font: 540 1rem/1.2 inherit;
+				letter-spacing: -0.02em;
+				cursor: pointer;
+			}
+			.yes { background: #1a1a1a; color: #fff; }
+			.no { background: #fff; color: #1a1a1a; }
+			button:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 3px; }
+		</style>
+	</head>
+	<body>
+		<form id="offer">
+			<h1>Weekly field notes</h1>
+			<p>One letter a week. You can stop from the letter itself.</p>
+			<div class="actions">
+				<button class="yes" type="button" data-choice="Send the letter">Send the letter</button>
+				<button class="no" type="button" data-choice="No letter">No letter</button>
+			</div>
+		</form>
+		<script>
+			const form = document.querySelector('#offer');
+			form.addEventListener('click', (event) => {
+				const button = event.target.closest('button');
+				if (!button) return;
+				const choice = button.dataset.choice;
+				form.outerHTML =
+					'<div class="done"><h1>' +
+					choice +
+					'</h1><p>That is the whole decision. Nothing else was added.</p></div>';
+			});
+		</script>
+	</body>
+</html>
